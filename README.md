@@ -1,8 +1,13 @@
 # Patubig
 
-A Java console application for agricultural water allocation and 7-day rotational irrigation scheduling, built for **Irrigators' Association (IA)** officers and **National Irrigation Administration (NIA)** district watermasters in the Philippines.
+[![Java](https://img.shields.io/badge/Java-17%2B%20(JDK%2021)-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Console CLI](https://img.shields.io/badge/Interface-Console%20CLI-1F2937?style=for-the-badge&logo=gnubash&logoColor=white)](#console-operations)
+[![Storage: CSV](https://img.shields.io/badge/Storage-CSV-239120?style=for-the-badge)](#project-structure)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-Instead of manual estimation during water shortages, it calculates crop-specific weekly demand (`area × crop water requirement`), orders lateral canal turnouts using an `ArrayList` and `Queue`, and applies priority-based or proportional rationing across smallholder farms.
+Agricultural water allocation and 7-day rotational irrigation scheduler built with **Java** (`JDK 17+`), **ANSI Console UI**, and **CSV** persistence for **Irrigators' Associations (IAs)** and **National Irrigation Administration (NIA)** district watermasters in the Philippines.
+
+Replaces manual estimation during water shortages by calculating crop-specific weekly water demand (`area × crop demand`), organizing lateral canal turnouts with `ArrayList` and `Queue`, and applying priority-based or proportional rationing across smallholder farms.
 
 ---
 
@@ -10,20 +15,51 @@ Instead of manual estimation during water shortages, it calculates crop-specific
 
 - **Farmer Registry & Crop Benchmarks**:
   - Registers farms with auto-generated IDs (`F-001`, `F-002`, ...), barangay, land area (`0.1`–`50.0 ha`), crop code (`1`–`5`), and priority tier (`1` Normal, `2` High, `3` Urgent / Rescue).
-  - Automatically computes weekly water demand using `Area (ha) × Crop Water Demand (m³/ha/week)`.
+  - Computes weekly crop demand automatically via `Area (ha) × Crop Water Demand (m³/ha/week)`.
 - **Reservoir & Canal Balancing**:
-  - Tracks weekly reservoir supply (`0.0`–`1,000,000.0 m³`), computes daily canal discharge limits, and displays surplus/deficit alerts on the main status header.
+  - Tracks weekly reservoir supply (`0.0`–`1,000,000.0 m³`), computes daily canal discharge limits, and displays surplus or deficit alerts on the live status panel.
 - **7-Day Rotational Scheduling (`PRIORITY_BASED` & `SEQUENTIAL_FIFO`)**:
   - Distributes turnouts from `Day 1 (Monday - Lateral A)` through `Day 6 (Saturday - Tail-end Canal F)`, with `Day 7 (Sunday - Reserve & Maintenance Balancing)`.
   - **`PRIORITY_BASED`**: Ranks farmers by priority level descending, crop drought urgency (`Rice > Corn > Sugarcane > Vegetables > Root Crops`), current water deficit descending, and registration ID.
   - **`SEQUENTIAL_FIFO`**: Processes farmers strictly in registration order.
 - **Scarcity Rationing & Backlog Queue**:
-  - **Fair Proportional Rationing**: Scales allocations by `supply / totalDemand` so served farmers receive a proportional share.
-  - **Full-Quota Sequential Cutoff**: Fills full quotas in queue order until reservoir water runs out, placing unserved farms into a deferred backlog queue (`unservedQueue`).
+  - **Fair Proportional Rationing**: Scales allocations by `supply / totalDemand` so served farmers receive a proportional survival share.
+  - **Full-Quota Sequential Cutoff**: Fills full quotas in queue order until reservoir supply runs out, moving unserved farms into a deferred backlog queue (`unservedQueue`).
 - **Crop Status & Deficit Auditing**:
   - Tracks `Water Deficit = max(0, Required - Allocated)` and classifies farms into `FULFILLED (Optimal)`, `ADEQUATE (Minor Deficit)`, `STRESSED (Moderate Deficit)`, `CRITICAL (Severe Deficit)`, or `UNSERVED (Drought Risk)`.
 - **NIA District 3 Demo & CSV Persistence**:
-  - Includes a 10-farm Central Luzon demo dataset (`13,035.0 m³` total demand against an `8,500.0 m³` reservoir level) and CSV save/load via `data/patubig_farmers.csv`.
+  - Preloads a 10-farm Central Luzon demo dataset (`13,035.0 m³` combined demand against an `8,500.0 m³` reservoir level) and persists records via `data/patubig_farmers.csv`.
+
+---
+
+## Project Structure
+
+```text
+patubig/
+├── LICENSE                                 # MIT License
+├── README.md                               # Project documentation and usage guide
+├── run.sh                                  # Build-if-missing and launch script
+├── data/
+│   └── patubig_farmers.csv                 # CSV storage for registered farmer records
+└── src/
+    └── com/
+        └── patubig/
+            ├── Main.java                   # Application entry point
+            ├── model/
+            │   ├── CropType.java           # Crop benchmarks and drought profiles
+            │   ├── Farmer.java             # Farmer domain model and deficit helpers
+            │   ├── Reservoir.java          # Reservoir volume and daily canal limit
+            │   ├── ScheduleEntry.java      # Rotational schedule slot entry
+            │   └── ScheduleResult.java     # Schedule summary and unserved queue
+            ├── service/
+            │   ├── FarmerRepository.java   # In-memory registry, demo preset, and CSV I/O
+            │   └── SchedulerService.java   # 7-day queue-based rotational scheduler
+            ├── ui/
+            │   ├── ConsoleUtils.java       # ANSI formatting and validated terminal input
+            │   └── PatubigCLI.java         # Interactive menu and status tables
+            └── test/
+                └── PatubigTest.java        # Automated 6-suite verification runner
+```
 
 ---
 
@@ -33,9 +69,9 @@ Instead of manual estimation during water shortages, it calculates crop-specific
 
 ---
 
-## Quick Start
+## Running Locally
 
-### 1. Clone and Run
+### 1. Clone and Run with `./run.sh`
 
 ```bash
 git clone https://github.com/Airless-KV/patubig.git
@@ -43,7 +79,7 @@ cd patubig
 ./run.sh
 ```
 
-`run.sh` compiles `src/` into `bin/`, packages `patubig.jar` if it does not exist yet, and launches the application.
+`run.sh` compiles `src/` into `bin/`, builds `patubig.jar` if missing, and launches the console app.
 
 ### 2. Compile and Run Manually
 
@@ -91,37 +127,6 @@ java -cp bin com.patubig.test.PatubigTest
 ```
 
 Runs all 6 verification suites covering farmer registration, crop demand calculations, reservoir updates, rotational queue scheduling, scarcity backlog handling, status classifications, and CSV persistence.
-
----
-
-## Project Structure
-
-```text
-patubig/
-├── LICENSE
-├── README.md
-├── run.sh                                  # Build-if-missing and run script
-├── data/
-│   └── patubig_farmers.csv                 # CSV storage for farmer records
-└── src/
-    └── com/
-        └── patubig/
-            ├── Main.java                   # Application entry point
-            ├── model/
-            │   ├── CropType.java           # Crop benchmarks and drought profiles
-            │   ├── Farmer.java             # Farmer domain model and deficit helpers
-            │   ├── Reservoir.java          # Reservoir volume and daily canal limit
-            │   ├── ScheduleEntry.java      # Rotational schedule entry
-            │   └── ScheduleResult.java     # Schedule summary and unserved queue
-            ├── service/
-            │   ├── FarmerRepository.java   # In-memory registry, demo preset, and CSV I/O
-            │   └── SchedulerService.java   # 7-day queue-based rotational scheduler
-            ├── ui/
-            │   ├── ConsoleUtils.java       # ANSI formatting and terminal input validation
-            │   └── PatubigCLI.java         # Interactive menu and status tables
-            └── test/
-                └── PatubigTest.java        # Automated 6-suite verification runner
-```
 
 ---
 
