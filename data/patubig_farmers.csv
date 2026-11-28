@@ -1,0 +1,11 @@
+id,name,barangay,areaHectares,cropTypeCode,lastAllocatedM3,scheduledDay,priorityLevel
+F-001,Mang Juan Dela Cruz,San Isidro,2.5000,1,2125.0000,Day 1 (Monday - Lateral A),2
+F-002,Aling Maria Santos,Poblacion Sur,1.8000,1,1530.0000,Day 1 (Monday - Lateral A),1
+F-003,Rodrigo Dizon,Maligaya,3.2000,2,1440.0000,Day 2 (Tuesday - Lateral B),1
+F-004,Elena Bautista,San Roque,0.8000,3,240.0000,Day 2 (Tuesday - Lateral B),3
+F-005,Tatang Pedro Manalo,San Isidro,4.0000,1,3400.0000,Day 3 (Wednesday - Lateral C),2
+F-006,Antonio Dimagiba,Santo Rosario,2.2000,4,1210.0000,Day 4 (Thursday - Lateral D),1
+F-007,Remedios Ramos,Maligaya,1.2000,5,300.0000,Day 4 (Thursday - Lateral D),1
+F-008,Florante Garcia,Poblacion Norte,2.7000,2,1215.0000,Day 5 (Friday - Sub-Lateral E),2
+F-009,Marites Aquino,San Roque,1.5000,1,1275.0000,Day 6 (Saturday - Tail-end Canal F),1
+F-010,Danilo Alcantara,Bagong Pag-asa,1.0000,3,300.0000,Day 6 (Saturday - Tail-end Canal F),1

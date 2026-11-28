@@ -1,0 +1,23 @@
+# Compiled Java bytecode and JAR archives
+bin/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE & editor metadata (VS Code, Eclipse, IntelliJ)
+.vscode/
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+
+# Test artifacts & logs
+data/test_*.csv
+hs_err_pid*.log
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
