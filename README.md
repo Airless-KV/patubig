@@ -130,6 +130,27 @@ Runs all 6 verification suites covering farmer registration, crop demand calcula
 
 ---
 
+## Academic Background & Documentation
+
+**Patubig** was developed as an academic activity for **CMSC 203 (Activity 9)** at **Laguna State Polytechnic University (LSPU) — College of Computer Studies (BS Computer Science)**, where the group was tasked with creating a **Java console application** that helps farmers and demonstrates the four pillars of **Object-Oriented Programming** (Encapsulation, Inheritance, Polymorphism, and Abstraction).
+
+### Group Members (Proponents)
+
+- **Cyrille del Mundo**
+- **James Sumugat**
+- **Jona K. Lugod**
+- **Ken Darell Coronado**
+- **Kristel Alyssa Ramos**
+- **Robin Velasco**
+- **Sebastian Kahrd D. Viriña**
+
+### 🔗 Documentation
+
+[![Activity 9 Documentation](https://img.shields.io/badge/ACTIVITY_9_DOCUMENTATION-4285F4?style=for-the-badge&logo=googledocs&logoColor=white)](https://drive.google.com/file/d/1dJZJ3Wxzpeikw-5Cs-aMwwrLou-yh-SK/view?usp=drivesdk)
+[![Patubig Presentation](https://img.shields.io/badge/PATUBIG_PRESENTATION-EA4335?style=for-the-badge&logo=googleslides&logoColor=white)](https://drive.google.com/file/d/16btbUQLIpB-8qQ_giuz0tzfF5nHKFOMS/view?usp=drivesdk)
+
+---
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
